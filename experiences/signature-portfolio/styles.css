@@ -198,3 +198,13 @@ html[dir="rtl"] .hero-focus-kicker,html[dir="rtl"] .identity-cover-top,html[dir=
 @media(max-width:700px){.hero-inner{padding-top:144px;padding-bottom:46px;gap:48px}.hero-heading{font-size:clamp(52px,11.8vw,82px)}.hero-lead{max-width:510px;margin-top:25px;font-size:15px}.hero-actions{margin-top:33px}.hero-focus{display:block}.hero-focus-kicker{margin-bottom:12px}.hero-focus-lines>div{padding:13px 0}.hero-focus-lines strong{font-size:18px}.hero-focus-link{padding-top:17px}.hero-footer{min-height:60px}.hero-index{max-width:290px}.work-section{padding-top:74px}.project-grid{grid-template-columns:1fr;gap:43px}.project-image{aspect-ratio:1.34}.project-identity-cover{padding:27px}.project-identity-cover strong{font-size:clamp(38px,9.4vw,56px)}.identity-cover-top,.identity-cover-bottom{font-size:9px}.project-footer{align-items:flex-start}.practice-section{padding:75px 0 83px}.practice-header h2{font-size:clamp(46px,9vw,64px)}.practice-three li{padding:18px 0 21px}.about-credentials{min-height:310px;padding:26px}.about-statement{font-size:clamp(30px,8vw,46px)}.about-credentials-top,.about-credentials-bottom{font-size:9px}.case-proof-summary{grid-template-columns:1fr}.case-proof-summary a{grid-row:auto;grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.project-identity-cover,.project-image,.hero-focus-link{transition:none!important}}
 @media(max-width:700px){.about-grid{grid-template-columns:minmax(0,1fr)}.about-credentials{min-width:0}.about-statement{overflow-wrap:break-word}}
+
+/* Personal portrait — supplied photograph; keep project evidence unchanged. */
+.signature-portrait{margin:0 0 24px;min-width:0;grid-column:1/-1}
+.signature-portrait img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;background:#233329;border:1px solid rgba(210,185,141,.3)}
+.signature-portrait figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;padding-top:11px;font:500 10px/1.6 var(--mono);letter-spacing:.06em;color:var(--sand)}
+html[lang=en] .signature-portrait [data-lang=ar],html[lang=ar] .signature-portrait [data-lang=en]{display:none}
+html[dir=rtl] .signature-portrait figcaption{letter-spacing:0}
+@media(min-width:1001px){.hero-focus{max-width:440px;justify-self:end}.hero-inner{grid-template-columns:minmax(0,1.3fr) minmax(290px,.7fr);align-items:center}}
+@media(min-width:701px) and (max-width:1000px){.signature-portrait{max-width:560px}}
+@media(max-width:700px){.signature-portrait{margin-bottom:24px}.signature-portrait img{aspect-ratio:3/2}}
