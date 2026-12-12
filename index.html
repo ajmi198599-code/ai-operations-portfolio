@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Midnight Hum • A rooftop radio story</title>
+<meta name="description" content="Join Salma and Biscuit for a rooftop adventure in Jeddah. An illustrated audio story with English and Arabic captions."><meta property="og:title" content="The Midnight Hum"><meta property="og:image" content="https://midnight-hum-ajmi.vercel.app/cover.jpg"><meta property="og:description" content="A lost sky whale, a rooftop radio and one very loud cat. Press play to listen.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cream:#fff2d3;--gold:#ffbf62;--sea:#91e2df;--outline:#39556b}
+body{margin:0;background:#07162a radial-gradient(ellipse at 28% 41%,#10466c,transparent 69%) fixed;color:var(--cream);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{display:flex;flex-direction:column;align-items:center;padding:12px;margin:auto;gap:16px}
+aside{order:-1;position:sticky;top:0;background:#07182b;z-index:1;padding:12px;width:min(100%,700px);text-align:center}
+.headline{display:none}
+.fallback p{color:#ccdfef;margin:.35em auto .65em;font-size:15px}
+audio{display:block;margin:auto;width:100%;max-width:500px}
+#pages{width:min(100%,820px)}
+figure{margin:0 0 24px}
+figure img{display:block;width:100%;height:auto;background:#102b44;color:white;box-shadow:0 14px 36px #0005}
+details{margin:10px 0 18px;line-height:1.6}
+summary{font-weight:600;cursor:pointer;color:var(--sea)}
+details p{margin:8px 0;color:#e1ebf0}
+#console{display:none}
+#message{font-weight:500;color:#ffdc9d;line-height:1.35;font-size:14px}
+#message:empty{display:none}
+.reader main{display:grid;height:100vh;height:100dvh;grid-template-columns:min(58.5vw,62.6vh) minmax(310px,380px);grid-template-rows:100%;padding:3vh 3vw;gap:clamp(20px,4.7vw,86px);align-items:center;justify-content:center;max-width:1480px}
+.reader aside{order:0;background:none;padding:0;position:static;text-align:left;width:100%;max-height:100%;overflow:auto;scrollbar-width:thin}
+.reader .headline,.reader #console{display:block}
+.reader .fallback,.reader audio,.reader figure,.reader details{display:none}
+.reader #pages{display:block;width:100%;height:100%;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#4f7790 #0b1a2c}
+.reader figure.current{display:flex;align-items:center;justify-content:center;width:100%;height:100%;margin:0}
+.reader figure img{background:none;width:100%;height:100%;object-fit:contain;box-shadow:none;cursor:zoom-in}
+.reader #pages.large figure.current{display:block;width:190%;height:auto;margin:0 auto}
+.reader #pages.large img{height:auto;cursor:zoom-out}
+.eyebrow{font:600 .73rem/1.4 system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:var(--sea)}
+.eyebrow b{color:var(--gold);margin-right:9px;font-size:1.15rem}
+h1{font:italic 700 clamp(40px,4.6vw,62px)/1 Georgia,serif;margin:14px 0 27px;letter-spacing:-.04em}
+button,select{font:600 15px system-ui,sans-serif;color:var(--cream);background:#102b43;border:1px solid var(--outline);border-radius:10px;cursor:pointer;min-height:44px;padding:8px 11px;touch-action:manipulation}
+button:hover,select:hover{background:#194362}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,#pages:focus-visible{outline:3px solid var(--gold);outline-offset:-2px}
+.tools,.controls,.scrubber{display:flex;gap:10px;align-items:center}
+.tools{margin-bottom:14px}
+select{font-size:14px;min-width:0;font-weight:500}
+#choice{flex:1}
+#language{width:96px}
+#zoom{min-width:65px;font-size:14px;padding-inline:6px}
+.controls button{height:54px}
+.controls .arrow{width:55px;font-family:Arial,sans-serif;font-size:24px}
+#play{background:var(--gold);color:#0a2036;font-weight:750;flex:1;display:flex;align-items:center;justify-content:center;gap:10px;border-color:transparent;font-size:16px}
+#play:hover{background:#ffd68d}
+#play:before{content:"";width:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid currentColor}
+#play.playing:before{width:5px;height:14px;border:0;border-left:4px solid currentColor;border-right:4px solid currentColor}
+.scrubber{margin:14px 0;color:#c3d6e4;font:13px/1.4 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;min-width:0;height:26px;margin:0;accent-color:var(--sea);cursor:pointer}
+#caption{min-height:104px;border-top:1px solid #35526b;padding:15px 0 0;font:20px/1.42 Georgia,serif;margin:0;color:#eaf6ff;text-align:start}
+#caption[lang=ar]{font:21px/1.5 Arial,sans-serif}
+#message{margin:6px 0}
+@media(max-width:1040px) and (min-width:751px){
+.reader main{grid-template-columns:minmax(0,1fr) 330px;gap:22px}
+}
+@media(max-width:750px) and (orientation:portrait),(max-width:610px),(max-aspect-ratio:4/5){
+.reader main{grid-template-columns:min(100%,650px);grid-template-rows:minmax(150px,1fr) auto;gap:12px;padding:10px 12px max(8px,env(safe-area-inset-bottom))}
+.reader .headline{display:none}
+.reader aside{overflow:visible;max-height:none}
+.tools,.controls{gap:8px}
+.tools{margin-bottom:8px}
+#language{width:88px}
+.tools select,.tools button{font-size:14px;min-height:40px;padding:5px 6px}
+.controls button{height:46px}
+.scrubber{margin:5px 0}
+#caption,#caption[lang=ar]{font-size:17px;min-height:73px;line-height:1.28;padding:7px 0 0}
+#caption[lang=ar]{font-size:18px}
+}
+@media(orientation:landscape) and (max-height:620px) and (min-width:611px){
+.reader main{grid-template-columns:min(42vw,62vh) minmax(300px,400px);gap:18px;padding:10px 12px}
+.reader .headline{display:none}
+.tools{margin-bottom:8px}
+.controls button{height:46px}
+.scrubber{margin:7px 0}
+#caption,#caption[lang=ar]{min-height:72px;font-size:17px;padding-top:8px}
+}
+@media(max-width:350px){
+#language{width:79px}#zoom{min-width:52px}.tools{gap:5px}.tools select,.tools button{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main aria-label="The Midnight Hum">
+<section id="pages" aria-label="Comic pages" tabindex="0">
+<figure id="page-1"><img src="media/page-1.webp" width="1024" height="1536" alt="Salma and Biscuit look up at a little sky whale above the rooftops of Jeddah."><details><summary>1 / 8 &nbsp; Cover &nbsp; · &nbsp; Transcript / النص</summary><p lang="en">The Midnight Hum.</p><p lang="ar" dir="rtl">همهمة منتصف الليل</p></details></figure>
+<figure id="page-2"><img src="media/page-2.webp" width="1024" height="1536" alt="Biscuit interrupts Salma’s late-night radio show with a purr. A sound comes from the sky."><details><summary>2 / 8 &nbsp; Night owls &nbsp; · &nbsp; Transcript / النص</summary><p lang="en">Jeddah. One minute to midnight. On a rooftop above the old town, Salma leaned into her microphone. Good evening, night owls! [Biscuit purrs] Biscuit got there first. Biscuit, we talked about this. Just then, something overhead made a sound that definitely wasn&#x27;t a cat. [A high, questioning call]</p><p lang="ar" dir="rtl">جدّة. بقيت دقيقة على منتصف الليل. على سطح بيت في البلد، اقتربت سلمى من الميكروفون. مساء الخير يا عشّاق السهر! [بسكوت يخرخر] لكنّ بسكوت سبقها إليه. يا بسكوت، سبق أن اتّفقنا على هذا. وفجأةً، جاء من فوقهما صوت يستحيل أن يكون صوت قطّ. [نداء حادّ كأنه سؤال]</p></details></figure>
+<figure id="page-3"><img src="media/page-3.webp" width="1024" height="1536" alt="A baby sky whale nuzzles Biscuit and nudges the radio."><details><summary>3 / 8 &nbsp; A visitor &nbsp; · &nbsp; Transcript / النص</summary><p lang="en">A little sky whale was floating above the desk. Oh, you&#x27;re only a baby. Did you lose your mum? The whale nudged the radio with its nose. You hear something?</p><p lang="ar" dir="rtl">كانت صغيرة من حيتان السماء تطفو فوق الطاولة. أوه، ما زلتِ صغيرة! هل أضعتِ أمّك؟ دفعت الحوتة الصغيرة المذياع بأنفها. هل تسمعين شيئاً؟</p></details></figure>
+<figure id="page-4"><img src="media/page-4.webp" width="1024" height="1536" alt="A distant whale calls. The baby can only squeak."><details><summary>4 / 8 &nbsp; Three high notes &nbsp; · &nbsp; Transcript / النص</summary><p lang="en">Three high notes came through the radio. [Three high notes] That&#x27;s her! The little whale tried to answer. All that came out was a squeak. You can&#x27;t quite reach the low note, can you? Underneath it all, Salma heard a very familiar rumble. [A quiet purr]</p><p lang="ar" dir="rtl">جاءت من المذياع ثلاث نغمات حادّة. [ثلاث نغمات حادّة] هذه أمّك! حاولت الصغيرة أن تردّ عليها. لكن كل ما خرج منها كان صريراً خافتاً. لا تستطيعين بلوغ النغمة الغليظة، أليس كذلك؟ وسط تلك الأصوات، سمعت سلمى دندنة تعرفها جيّداً. [خرخرة خافتة]</p></details></figure>
+<figure id="page-5"><img src="media/page-5.webp" width="1024" height="1536" alt="Salma holds out the microphone. Biscuit’s purr radiates across the city."><details><summary>5 / 8 &nbsp; On the air &nbsp; · &nbsp; Transcript / النص</summary><p lang="en">Hang on. She slid the microphone across the desk. Biscuit, you&#x27;re live. One scratch under the chin, and the lowest note in Jeddah went out over the sea. [The purr swells into a low note]</p><p lang="ar" dir="rtl">لحظة! سحبت الميكروفون إلى الطرف الآخر من الطاولة. بسكوت، أنت على الهواء! دغدغة واحدة تحت الذقن، وانطلقت أغلظ نغمة في جدّة فوق البحر. [تعلو الخرخرة وتتحوّل إلى نغمة غليظة]</p></details></figure>
+<figure id="page-6"><img src="media/page-6.webp" width="1024" height="1536" alt="The mother and baby touch noses above the rooftops. Salma hugs Biscuit."><details><summary>6 / 8 &nbsp; The answer &nbsp; · &nbsp; Transcript / النص</summary><p lang="en">For a moment, nothing. [A deep call answers] Then the sky sang back. A mountain of stars dipped out of the clouds, and gently touched her nose to her baby&#x27;s. Salma hugged Biscuit. She heard you.</p><p lang="ar" dir="rtl">للحظة، ساد الصمت. [يأتي الردّ بصوت عميق] ثم ردّت السماء بالغناء. هبط جبل من النجوم من بين السحب، ولامست الأم بأنفها أنف صغيرتها برفق. ضمّت سلمى بسكوت إليها. لقد سمعتك.</p></details></figure>
+<figure id="page-7"><img src="media/page-7.webp" width="1024" height="1536" alt="A whole pod of sky whales listens to Biscuit purr into his own microphone."><details><summary>7 / 8 &nbsp; Head of music &nbsp; · &nbsp; Transcript / النص</summary><p lang="en">The following night, there were two microphones on the roof. Good evening, night owls! And now, our new head of music. [Biscuit purrs] Biscuit closed his eyes. Salma looked up. The whole sky was swimming. We&#x27;ve got an audience! [Three high notes and a purr]</p><p lang="ar" dir="rtl">في الليلة التالية، كان على السطح ميكروفونان. مساء الخير يا عشّاق السهر! والآن، مع رئيس قسم الموسيقى الجديد. [بسكوت يخرخر] أغمض بسكوت عينيه. رفعت سلمى رأسها. كانت السماء كلّها تسبح. صار عندنا جمهور! [ثلاث نغمات حادّة وخرخرة]</p></details></figure>
+<figure id="page-8"><img src="media/page-8.webp" width="1024" height="1536" alt="Character studies of Salma, Biscuit and the baby sky whale."><details><summary>8 / 8 &nbsp; Sketchbook &nbsp; · &nbsp; Transcript / النص</summary><p lang="en">Salma · Always listening. Biscuit · Head of music. Sky whale · Still finding her voice.</p><p lang="ar" dir="rtl">سلمى دائماً تصغي. بسكوت رئيس قسم الموسيقى. حوتة السماء الصغيرة ما زالت تكتشف صوتها.</p></details></figure>
+</section>
+<aside>
+<div class="headline"><div class="eyebrow"><b>✦</b>Jeddah &nbsp; / &nbsp; Audio comic</div><h1>The<br>Midnight Hum</h1></div>
+<div class="fallback"><strong>The Midnight Hum</strong><p>Press play and scroll to read. Each page includes an English and Arabic transcript.</p></div>
+<audio id="sound" aria-label="The Midnight Hum narration" preload="auto" controls src="media/story.mp3">Open the downloaded file in a browser with MP3 playback.</audio>
+<div id="console">
+<div class="tools">
+<select id="choice" aria-label="Go to page"><option value="0">1 / 8 · Cover</option><option value="1">2 / 8 · Night owls</option><option value="2">3 / 8 · A visitor</option><option value="3">4 / 8 · Three high notes</option><option value="4">5 / 8 · On the air</option><option value="5">6 / 8 · The answer</option><option value="6">7 / 8 · Head of music</option><option value="7">8 / 8 · Sketchbook</option></select>
+<select id="language" aria-label="Captions"><option value="en">English</option><option value="ar" lang="ar">العربية</option><option value="off">CC off</option></select>
+<button id="zoom" aria-pressed="false" aria-controls="pages">Zoom +</button>
+</div>
+<div class="controls"><button class="arrow" id="prev" aria-label="Previous page">←</button><button id="play">Play story</button><button class="arrow" id="next" aria-label="Next page">→</button></div>
+<div class="scrubber"><span id="now">0:00</span><input type="range" min="0" max="115.24" step="0.01" value="0" id="track" aria-label="Story position"><span id="end">1:55</span></div>
+<p id="caption" lang="en"></p>
+</div>
+<p role="status" id="message"></p>
+</aside>
+</main>
+<script>
+(function(){
+"use strict";
+var captions=[[1.556, 2.471, "The Midnight Hum.", "همهمة منتصف الليل"], [5.667, 6.417, "Jeddah.", "جدّة."], [6.6, 7.916, "One minute to midnight.", "بقيت دقيقة على منتصف الليل."], [8.422, 12.271, "On a rooftop above the old town, Salma leaned into her microphone.", "على سطح بيت في البلد، اقتربت سلمى من الميكروفون."], [12.956, 14.138, "Good evening, night owls!", "مساء الخير يا عشّاق السهر!"], [14.36, 15.52, "[Biscuit purrs]", "[بسكوت يخرخر]"], [15.617, 16.799, "Biscuit got there first.", "لكنّ بسكوت سبقها إليه."], [17.706, 19.643, "Biscuit, we talked about this.", "يا بسكوت، سبق أن اتّفقنا على هذا."], [19.962, 23.988, "Just then, something overhead made a sound that definitely wasn't a cat.", "وفجأةً، جاء من فوقهما صوت يستحيل أن يكون صوت قطّ."], [24.56, 26.97, "[A high, questioning call]", "[نداء حادّ كأنه سؤال]"], [27.339, 29.944, "A little sky whale was floating above the desk.", "كانت صغيرة من حيتان السماء تطفو فوق الطاولة."], [30.273, 31.633, "Oh, you're only a baby.", "أوه، ما زلتِ صغيرة!"], [32.184, 33.055, "Did you lose your mum?", "هل أضعتِ أمّك؟"], [34.002, 36.117, "The whale nudged the radio with its nose.", "دفعت الحوتة الصغيرة المذياع بأنفها."], [37.468, 38.218, "You hear something?", "هل تسمعين شيئاً؟"], [39.69, 41.45, "Three high notes came through the radio.", "جاءت من المذياع ثلاث نغمات حادّة."], [41.98, 44.516, "[Three high notes]", "[ثلاث نغمات حادّة]"], [44.551, 45.301, "That's her!", "هذه أمّك!"], [45.885, 47.2, "The little whale tried to answer.", "حاولت الصغيرة أن تردّ عليها."], [47.529, 49.289, "All that came out was a squeak.", "لكن كل ما خرج منها كان صريراً خافتاً."], [50.685, 53.022, "You can't quite reach the low note, can you?", "لا تستطيعين بلوغ النغمة الغليظة، أليس كذلك؟"], [53.529, 56.889, "Underneath it all, Salma heard a very familiar rumble.", "وسط تلك الأصوات، سمعت سلمى دندنة تعرفها جيّداً."], [57.305, 58.489, "[A quiet purr]", "[خرخرة خافتة]"], [58.524, 59.274, "Hang on.", "لحظة!"], [59.562, 61.5, "She slid the microphone across the desk.", "سحبت الميكروفون إلى الطرف الآخر من الطاولة."], [61.829, 63.1, "Biscuit, you're live.", "بسكوت، أنت على الهواء!"], [64.762, 68.789, "One scratch under the chin, and the lowest note in Jeddah went out over the sea.", "دغدغة واحدة تحت الذقن، وانطلقت أغلظ نغمة في جدّة فوق البحر."], [69.38, 71.49, "[The purr swells into a low note]", "[تعلو الخرخرة وتتحوّل إلى نغمة غليظة]"], [71.69, 72.961, "For a moment, nothing.", "للحظة، ساد الصمت."], [74.97, 76.46600000000001, "[A deep call answers]", "[يأتي الردّ بصوت عميق]"], [76.501, 77.861, "Then the sky sang back.", "ثم ردّت السماء بالغناء."], [78.46000000000001, 83.82, "A mountain of stars dipped out of the clouds, and gently touched her nose to her baby's.", "هبط جبل من النجوم من بين السحب، ولامست الأم بأنفها أنف صغيرتها برفق."], [84.41499999999999, 85.731, "Salma hugged Biscuit.", "ضمّت سلمى بسكوت إليها."], [86.104, 86.854, "She heard you.", "لقد سمعتك."], [89.477, 92.348, "The following night, there were two microphones on the roof.", "في الليلة التالية، كان على السطح ميكروفونان."], [92.81, 94.214, "Good evening, night owls!", "مساء الخير يا عشّاق السهر!"], [94.688, 96.581, "And now, our new head of music.", "والآن، مع رئيس قسم الموسيقى الجديد."], [97.25999999999999, 98.35, "[Biscuit purrs]", "[بسكوت يخرخر]"], [98.519, 99.74600000000001, "Biscuit closed his eyes.", "أغمض بسكوت عينيه."], [100.608, 101.612, "Salma looked up.", "رفعت سلمى رأسها."], [102.074, 103.657, "The whole sky was swimming.", "كانت السماء كلّها تسبح."], [104.644, 105.394, "We've got an audience!", "صار عندنا جمهور!"], [106.3, 112.06, "[Three high notes and a purr]", "[ثلاث نغمات حادّة وخرخرة]"]], cues=[0, 5.1, 26.5, 39.31, 58.165, 71.24, 88.93, 109.709];
+function el(id){return document.getElementById(id)}
+var audio=el('sound'), play=el('play'), frame=el('pages'), pages=frame.getElementsByTagName('figure'), choice=el('choice'), lang=el('language'), cc=el('caption'), progress=el('track'), zoom=el('zoom'), notice=el('message');
+var current=-1, pending=null, manual=false, dragging=false, large=false, failed=false;
+function time(t){t=Math.floor(t);return Math.floor(t/60)+':'+(t%60<10?'0':'')+(t%60)}
+function select(n){
+ if(n<0||n>=pages.length||n===current)return;
+ if(current>=0)pages[current].classList.remove('current');
+ current=n;
+ pages[n].classList.add('current');
+ choice.value=String(n);
+ el('prev').disabled=n===0;
+ el('next').disabled=n===pages.length-1;
+ frame.scrollTop=0;frame.scrollLeft=0;
+}
+function sync(){
+ var t=pending===null?(audio.currentTime||0):pending;
+ var i=0;
+ while(i+1<cues.length&&t+.002>=cues[i+1])i++;
+ if(!manual)select(i);
+ var ar=lang.value==='ar',line='';
+ if(lang.value!=='off'){
+   if(t<1.45&&audio.paused)line=ar?'اضغط على زر التشغيل للاستماع وتقليب الصفحات تلقائياً.':'Press play to listen. The pages turn with the story.';
+   else if(audio.ended&&pending===null)line=ar?'النهاية':'The end.';
+   else for(var k=0;k<captions.length;k++){
+     if(captions[k][0]<=t&&t<captions[k][1]){line=captions[k][ar?3:2];break}
+   }
+ }
+ cc.lang=ar?'ar':'en';cc.dir=ar?'rtl':'ltr';cc.textContent=line;
+ if(!dragging)progress.value=t;
+ el('now').textContent=time(t);
+ play.textContent=audio.ended&&pending===null?'Replay':!audio.paused?'Pause':t<.1?'Play story':'Play';
+ play.classList.toggle('playing',!audio.paused);
+}
+function seek(t){
+ pending=t;manual=false;
+ if(audio.readyState>0&&!failed){
+  try{audio.currentTime=t;pending=null}catch(err){manual=true}
+ }else if(audio.readyState===0&&!failed&&audio.networkState===0){audio.load()}
+ if(manual)select(cues.reduce(function(n,s,i){return s<=t+.002?i:n},0));
+ sync();
+}
+function turn(n){if(n>=0&&n<cues.length)seek(cues[n])}
+function ready(){
+ if(isFinite(audio.duration)&&audio.duration>0){progress.max=audio.duration;el('end').textContent=time(audio.duration)}
+ if(pending!==null)seek(pending);else sync();
+}
+function unavailable(){
+ failed=true;
+ play.disabled=true;progress.disabled=true;
+ notice.textContent='Audio unavailable here. Download the reader and open it in Chrome or Edge. Use the arrows to read.';
+}
+function rejected(){
+ notice.textContent='Playback was blocked. Open the downloaded file in a browser and press Play.';
+ sync();
+}
+function toggle(){
+ if(!audio.paused){audio.pause();return}
+ if(audio.ended&&pending===null)seek(0);
+ notice.textContent='';
+ try{var started=audio.play();if(started&&started.catch)started.catch(function(err){if(err.name!=='AbortError')rejected()})}catch(err){rejected()}
+}
+function magnify(event){
+ var image=pages[current].getElementsByTagName('img')[0],r=image.getBoundingClientRect(),w=Math.min(r.width,r.height*2/3),h=w*1.5;
+ var point=event&&event.target===image;
+ var x=point?(event.clientX-r.left-(r.width-w)/2)/w:0.5;
+ var y=point?(event.clientY-r.top-(r.height-h)/2)/h:0;
+ large=!large;
+ frame.classList.toggle('large',large);zoom.setAttribute('aria-pressed',String(large));zoom.textContent=large?'Fit':'Zoom +';
+ frame.scrollLeft=large?x*image.offsetWidth-frame.clientWidth/2:0;
+ frame.scrollTop=large?y*image.offsetHeight-frame.clientHeight/2:0;
+}
+function recover(){
+ document.documentElement.classList.remove('reader');
+ audio.controls=true;
+}
+try{
+ el('prev').onclick=function(){turn(current-1)};
+ el('next').onclick=function(){turn(current+1)};
+ choice.onchange=function(){turn(Number(this.value))};
+ lang.onchange=sync;
+ play.onclick=toggle;zoom.onclick=magnify;
+ frame.onclick=function(e){if(e.target.tagName==='IMG')magnify(e)};
+ progress.oninput=function(){dragging=true;seek(Number(this.value));dragging=false};
+ progress.onchange=function(){seek(Number(this.value))};
+ var events=['play','pause','timeupdate','ended','seeked'];
+ events.forEach(function(name){audio.addEventListener(name,sync)});
+ audio.addEventListener('loadedmetadata',ready);
+ audio.addEventListener('error',unavailable);
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&large){magnify();return}
+  if(e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|SELECT)$/.test(e.target.tagName))return;
+  if(e.key==='ArrowLeft'&&!large){turn(current-1);e.preventDefault()}
+  else if(e.key==='ArrowRight'&&!large){turn(current+1);e.preventDefault()}
+  else if(e.key===' '&&e.target.tagName!=='BUTTON'){toggle();e.preventDefault()}
+  else if(e.key==='Enter'&&e.target===frame){magnify();e.preventDefault()}
+ });
+ for(var p=0;p<pages.length;p++){
+  var pic=pages[p].getElementsByTagName('img')[0];
+  var blocked=function(){notice.textContent='Images blocked in this preview. Download the file and open it in your browser, or extract the offline ZIP.'};
+  pic.addEventListener('error',blocked);
+  if(pic.complete&&!pic.naturalWidth)blocked();
+ }
+ if(audio.error)unavailable();
+ ready();
+ if(!window.CSS||!CSS.supports('display','grid')||!audio.canPlayType('audio/mpeg'))return;
+ document.documentElement.classList.add('reader');
+ window.addEventListener('error',recover);
+}catch(e){recover()}
+})();
+</script>
+</body></html>
